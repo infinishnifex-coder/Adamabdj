@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WC2026 Ads Payment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="payment">
+  <header class="topbar">
+    <div class="brand">WC<span>2026</span> ADS</div>
+    <a class="ghost-link" href="index.html">Back to booking</a>
+  </header>
+
+  <main class="payment-shell">
+    <section class="section payment-intro">
+      <div class="section-kicker">Payment</div>
+      <h1>Finish your booking</h1>
+      <p class="section-note">Review the order summary below, then choose how you want to complete payment.</p>
+    </section>
+
+    <section class="payment-grid">
+      <article class="panel">
+        <h2>Order summary</h2>
+        <div class="order-list">
+          <div><span>Package</span><strong id="orderPackage">Kickoff Spot</strong></div>
+          <div><span>Business</span><strong id="orderBusiness">—</strong></div>
+          <div><span>Contact</span><strong id="orderContact">—</strong></div>
+          <div><span>Email</span><strong id="orderEmail">—</strong></div>
+          <div><span>Total</span><strong id="orderTotal">$2,500</strong></div>
+        </div>
+      </article>
+
+      <article class="panel" id="paymentCard">
+        <div class="tabs">
+          <button class="tab active" type="button" data-tab="wallet">Wallet</button>
+          <button class="tab" type="button" data-tab="manual">Manual</button>
+        </div>
+
+        <div class="tab-pane active" id="walletPane">
+          <p class="panel-copy">Use a wallet if you want to complete the payment immediately.</p>
+          <div class="amount-box"><span>ETH amount</span><strong id="ethAmount">— ETH</strong></div>
+          <button class="primary-btn full-btn" type="button" id="walletPayBtn">Connect wallet and pay</button>
+        </div>
+
+        <div class="tab-pane" id="manualPane">
+          <p class="panel-copy">Send exactly this amount to the address below.</p>
+          <div class="wallet-box">
+            <code id="walletAddress">0x042b01de3dcab66f3465f1d4e1cebbf00f618d2f</code>
+            <button class="secondary-btn full-btn" type="button" id="copyBtn">Copy address</button>
+          </div>
+          <button class="primary-btn full-btn" type="button" id="manualConfirmBtn">I've sent the ETH</button>
+        </div>
+
+        <div class="status" id="statusBox" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <section class="success-panel" id="successPanel" hidden>
+      <div class="success-mark">✓</div>
+      <h2>Payment confirmed</h2>
+      <p>Your booking reference is ready and the ad slot is secured.</p>
+      <div class="summary-box compact">
+        <div class="summary-row"><span>Reference</span><strong id="bookingRef">WC2026-00000</strong></div>
+        <div class="summary-row"><span>Air date</span><strong id="airDate">Next match day + 1</strong></div>
+        <div class="summary-row"><span>Transaction</span><strong id="txHash">—</strong></div>
+      </div>
+      <a class="primary-btn" href="index.html">Book another slot</a>
+    </section>
+  </main>
+</body>
+</html>

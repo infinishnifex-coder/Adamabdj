@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WC2026 Ads Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body data-page="landing">
+  <header class="topbar">
+    <div class="brand">WC<span>2026</span> ADS</div>
+    <a class="ghost-link" href="#booking">Start Booking</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">World Cup 2026 Ad Slots</div>
+        <h1>Book a broadcast ad that lands the day after the next match.</h1>
+        <p>Choose a 15 to 60 second slot, add your business details, then move to a dedicated payment page.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#packages">Choose a Slot</a>
+          <a class="secondary-btn" href="#booking">Continue Booking</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="hero-stat"><strong>48</strong><span>teams</span></div>
+        <div class="hero-stat"><strong>104</strong><span>matches</span></div>
+        <div class="hero-stat"><strong>4</strong><span>ad formats</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="packages">
+      <div class="section-kicker">Packages</div>
+      <h2>Pick your airtime</h2>
+      <p class="section-note">Each package is prepared for the payment page after you submit your details.</p>
+
+      <div class="package-grid" id="packageGrid">
+        <button class="package-card selected" type="button" data-package="15sec"><span class="package-duration">15 Seconds</span><strong>Kickoff Spot</strong><span>$2,500 per broadcast</span></button>
+        <button class="package-card" type="button" data-package="30sec"><span class="package-duration">30 Seconds</span><strong>Champion Cut</strong><span>$5,500 per broadcast</span></button>
+        <button class="package-card" type="button" data-package="45sec"><span class="package-duration">45 Seconds</span><strong>Stadium Slot</strong><span>$8,500 per broadcast</span></button>
+        <button class="package-card" type="button" data-package="60sec"><span class="package-duration">60 Seconds</span><strong>Trophy Takeover</strong><span>$12,000 per broadcast</span></button>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="section-kicker">Booking</div>
+      <h2>Business details</h2>
+      <p class="section-note">Fill the form once, then continue to the payment page.</p>
+
+      <div class="form-card">
+        <div class="form-grid">
+          <label><span>Contact name *</span><input id="contactName" type="text" placeholder="James Okafor"></label>
+          <label><span>Business name *</span><input id="businessName" type="text" placeholder="Lagos Logistics Ltd."></label>
+          <label><span>Email address *</span><input id="email" type="email" placeholder="ceo@business.com"></label>
+          <label><span>Phone *</span><input id="phone" type="tel" placeholder="+234 800 000 0000"></label>
+          <label class="full-width"><span>Industry *</span>
+            <select id="industry">
+              <option value="">Select your industry</option>
+              <option>Retail & E-commerce</option><option>Food & Beverage</option><option>Sports & Fitness</option><option>Technology & Software</option><option>Financial Services</option><option>Fashion & Apparel</option><option>Healthcare & Wellness</option><option>Media & Entertainment</option><option>Travel & Tourism</option><option>Real Estate</option><option>Other</option>
+            </select>
+          </label>
+          <label class="full-width"><span>Ad brief *</span><textarea id="brief" rows="4" placeholder="Tell us what the ad should say..."></textarea></label>
+          <label class="full-width"><span>Country *</span>
+            <select id="country">
+              <option value="">Select country</option>
+              <option>Nigeria</option><option>Ghana</option><option>South Africa</option><option>Kenya</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Brazil</option><option>Germany</option><option>France</option><option>UAE</option><option>Other</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="summary-box" id="summaryBox">
+          <div class="summary-title">Current selection</div>
+          <div class="summary-row"><span>Package</span><strong id="summaryPackage">Kickoff Spot</strong></div>
+          <div class="summary-row"><span>Total</span><strong id="summaryTotal">$2,500</strong></div>
+        </div>
+
+        <button class="primary-btn full-btn" type="button" id="continueBtn">Continue to Payment</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">WC2026 Ads · A multi-page booking demo with a separate payment step.</footer>
+</body>
+</html>
